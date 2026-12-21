@@ -27,3 +27,10 @@ def schedule(T, mode="linear", beta_start=1e-4, beta_end=0.02):
     alpha_barre = compute_alpha_barre(alpha_t)
     return beta_t, alpha_t, alpha_barre
 
+
+def q_sample(x_0, t, eps, alpha_barre):
+    """compute x_t = √ᾱ_t · x0 + √(1 − ᾱ_t) · ε"""
+    alpha_barre_t = alpha_barre[t]
+    alpha_barre_t = alpha_barre_t.reshape((alpha_barre_t.shape[0], 1, 1, 1))
+    x_t = np.sqrt(alpha_barre_t) * x_0 + np.sqrt(1 - alpha_barre_t) * eps
+    return x_t
