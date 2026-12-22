@@ -1,4 +1,5 @@
 import numpy as np
+import torch
 
 
 def compute_beta(T, mode="linear", beta_start=1e-4, beta_end=0.02):
@@ -36,12 +37,15 @@ def schedule(T, mode="linear", s=0.008, beta_start=1e-4, beta_end=0.02):
         beta_t = np.clip(1 - alpha_barre_current / alpha_barre_prev, 0, 0.999)
         alpha_t = compute_alpha(beta_t)
         alpha_barre = compute_alpha_barre(alpha_t)
-        return np.astype(beta_t, np.float32), np.astype(alpha_t), np.astype(alpha_barre)
+        return np.astype(beta_t, np.float32), np.astype(alpha_t, np.float32), np.astype(alpha_barre, np.float32)
     else: raise NotImplementedError
 
 def q_sample(x_0, t, eps, alpha_barre):
-    """compute x_t = √ᾱ_t · x0 + √(1 − ᾱ_t) · ε"""
+    """
+    compute x_t = √ᾱ_t · x0 + √(1 − ᾱ_t) · ε
+    x_0, eps, t: tensor pytorch
+    """
     alpha_barre_t = alpha_barre[t]
     alpha_barre_t = alpha_barre_t.reshape((alpha_barre_t.shape[0], 1, 1, 1))
-    x_t = np.sqrt(alpha_barre_t) * x_0 + np.sqrt(1 - alpha_barre_t) * eps
+    x_t = torch.sqrt(alpha_barre_t) * x_0 + torch.sqrt(1 - alpha_barre_t) * eps
     return x_t
