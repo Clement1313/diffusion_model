@@ -39,7 +39,7 @@ class TraitementBlock(nn.Module):
         if  in_channels != out_channels:
            self.skip = nn.Conv2d(in_channels, out_channels, kernel_size=1)
         else:
-            self.skip = None
+            self.skip =  nn.Identity()
     def forward(self, x, t):
         res =  self.norm_in(x)
         res = nn.ReLU(inplace=True)(res)
@@ -48,9 +48,7 @@ class TraitementBlock(nn.Module):
         res = self.norm_out(res)
         res = nn.ReLU(inplace=True)(res)
         res = self.conv2(res)
-        if self.skip is not None:
-            return res + self.skip(x)
-        return res
+        return res + self.skip(x)
 
 
 class Unet(nn.Module):
