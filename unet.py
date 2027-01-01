@@ -57,7 +57,7 @@ class Unet(nn.Module):
         # initialisation
         self.use_time = use_time
         self.t_dim = t_dim
-        self.conv_in = nn.Conv2d(1, channel, kernel_size=3, padding=1)
+        self.conv_in = nn.Conv2d(3, channel, kernel_size=3, padding=1)
         self.time_mlp = nn.Sequential(nn.Linear(t_dim, t_dim),nn.ReLU(inplace=True),nn.Linear(t_dim, t_dim))
 
         # descente
@@ -71,7 +71,7 @@ class Unet(nn.Module):
         self.up_trait =  nn.ModuleList([TraitementBlock(4 * channel, 2 * channel, t_dim),TraitementBlock(2 * channel,channel, t_dim)])
         #fin
         self.norm_out = nn.GroupNorm(8,channel)
-        self.conv_out = nn.Conv2d(channel,1, kernel_size=3, padding=1)
+        self.conv_out = nn.Conv2d(channel,3, kernel_size=3, padding=1)
     def forward(self, x_t, t):
         if not self.use_time:
             t = torch.zeros_like(t)

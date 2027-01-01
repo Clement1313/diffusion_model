@@ -2,7 +2,7 @@ import torch
 
 
 def gen_noise(B, device):
-    return torch.randn(B, 1, 16, 16, device=device)
+    return torch.randn(B, 3, 16, 16, device=device)
 
 
 def sampling(model, B, alpha_t, alpha_barre_t, beta_t, device="cpu"):
